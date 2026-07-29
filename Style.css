@@ -1,0 +1,188 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#020111,#191970,#4B0082);
+    overflow:hidden;
+    height:100vh;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+/* Moon */
+
+.moon{
+    position:absolute;
+    top:40px;
+    right:80px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 50px white;
+}
+
+/* Container */
+
+.container{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    top:12%;
+    padding:20px;
+}
+
+.small-title{
+    color:#ffd6e8;
+    font-size:22px;
+}
+
+.main-title{
+    font-size:60px;
+    color:#fff;
+    text-shadow:0 0 20px hotpink;
+    margin-top:10px;
+    animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+    margin-top:20px;
+    font-size:22px;
+}
+
+/* Button */
+
+button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ff2d75;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff0055;
+}
+
+/* Letter */
+
+.letter{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:700px;
+    max-width:90%;
+    height:450px;
+    background:#fffafc;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    overflow-y:auto;
+    box-shadow:0 0 25px rgba(255,255,255,.5);
+    line-height:1.8;
+    font-size:18px;
+    text-align:left;
+    z-index:100;
+}
+
+/* Envelope */
+
+.envelope{
+    margin:40px auto;
+    width:220px;
+    height:150px;
+    background:#ff6fa3;
+    border-radius:10px;
+    position:relative;
+}
+
+.envelope-front{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff4f8d;
+    clip-path:polygon(0 0,100% 0,50% 55%);
+}
+
+/* Falling Roses */
+
+.rose{
+    position:fixed;
+    top:-50px;
+    font-size:28px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:fixed;
+    color:#ff2d75;
+    font-size:22px;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+}
+
+/* Title Glow */
+
+@keyframes glow{
+
+0%{
+text-shadow:0 0 10px hotpink;
+}
+
+100%{
+text-shadow:0 0 30px white,
+0 0 60px hotpink;
+}
+
+}
+
+footer{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:#eee;
+}
+
+canvas{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
